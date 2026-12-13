@@ -1,0 +1,147 @@
+table Fact_Budget_Variance
+	lineageTag: c4eff4ee-e304-4255-bdd5-5acdb25d6e2e
+
+	column budget_id
+		dataType: string
+		lineageTag: 91088101-5d0a-45dc-a469-da7c29a83372
+		summarizeBy: none
+		sourceColumn: budget_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column fiscal_month
+		dataType: string
+		lineageTag: 24693927-4a25-48b0-9297-20e3d571bc7b
+		summarizeBy: none
+		sourceColumn: fiscal_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_month_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f71b14a-4227-4e5a-988c-3faaf0840d8d
+		summarizeBy: none
+		sourceColumn: budget_month_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column cost_center_id
+		dataType: string
+		lineageTag: a3ff5ef3-8387-45ad-ae04-00e6ca478659
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column budget_sar
+		dataType: double
+		lineageTag: 1fb5dfb0-57b1-4a9d-9505-3c5e5e71a48b
+		summarizeBy: sum
+		sourceColumn: budget_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_pos
+		dataType: int64
+		formatString: 0
+		lineageTag: d074af19-3cf9-4051-8b02-d1fa89904332
+		summarizeBy: sum
+		sourceColumn: total_pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_pos
+		dataType: int64
+		formatString: 0
+		lineageTag: a9ec338d-660c-4a39-a22c-3f3cf5b42260
+		summarizeBy: sum
+		sourceColumn: approved_pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column unapproved_pos
+		dataType: int64
+		formatString: 0
+		lineageTag: 10ddf8fd-eaa1-4e21-ace6-c380b3979162
+		summarizeBy: sum
+		sourceColumn: unapproved_pos
+
+		annotation SummarizationSetBy = Automatic
+
+	column approved_po_commit_sar
+		dataType: double
+		lineageTag: 7e26a5cd-4928-4299-8884-e199ec223a6c
+		summarizeBy: sum
+		sourceColumn: approved_po_commit_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valid_invoice_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 72548819-2dda-4fad-97bd-0fb256782511
+		summarizeBy: sum
+		sourceColumn: valid_invoice_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_invoiced_net_sar
+		dataType: double
+		lineageTag: 13f22f7e-af91-40c3-9e5e-4f17fd29f749
+		summarizeBy: sum
+		sourceColumn: actual_invoiced_net_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column blocked_risk_sar
+		dataType: double
+		lineageTag: bfd8312c-1973-4816-9223-f3fd37e2975c
+		summarizeBy: sum
+		sourceColumn: blocked_risk_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column budget_remaining_sar
+		dataType: double
+		lineageTag: 43ab0762-cd1d-4685-8a91-27b490872af9
+		summarizeBy: sum
+		sourceColumn: budget_remaining_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column variance_pct
+		dataType: double
+		lineageTag: 1989280a-e9f5-400a-af4e-a8b6c8e14180
+		summarizeBy: sum
+		sourceColumn: variance_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_Budget_Variance = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "gulf_erp_dw"),
+				    gold_mart_budget_variance = Source{[Schema="gold",Item="mart_budget_variance"]}[Data]
+				in
+				    gold_mart_budget_variance
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

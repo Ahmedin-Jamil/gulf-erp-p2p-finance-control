@@ -1,0 +1,378 @@
+table Fact_Three_Way_Match
+	lineageTag: 0709083f-fd15-4fd6-b041-eb9c970e31bb
+
+	column invoice_id
+		dataType: string
+		lineageTag: 593a294c-3a6b-4143-986b-16e73bff4039
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_invoice_ref
+		dataType: string
+		lineageTag: 14132416-3261-4582-b81c-196af69951f0
+		summarizeBy: none
+		sourceColumn: vendor_invoice_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_id
+		dataType: string
+		lineageTag: 596e9ab2-4f61-44ab-905a-002a40edd4da
+		summarizeBy: none
+		sourceColumn: po_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		lineageTag: 6c0073f8-4eed-4bb3-a1db-d406006e8a4b
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center_id
+		dataType: string
+		lineageTag: fd0e57f4-ac85-472a-be1c-7515a6ca35a8
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column material_id
+		dataType: string
+		lineageTag: 55786a1b-c400-4e37-8304-17a86e8e8d71
+		summarizeBy: none
+		sourceColumn: material_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column warehouse_city
+		dataType: string
+		lineageTag: c830a129-0cce-42f4-9750-83daf900364f
+		summarizeBy: none
+		sourceColumn: warehouse_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column buyer_name
+		dataType: string
+		lineageTag: 308f37c6-50dd-47c4-ae96-ef0b9a558d22
+		summarizeBy: none
+		sourceColumn: buyer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e8bd743b-2ff1-48e1-8774-409a81bbc985
+		summarizeBy: none
+		sourceColumn: po_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column promised_delivery_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 5f529c10-f254-4970-bafd-ac5a24d8497f
+		summarizeBy: none
+		sourceColumn: promised_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 7c8cddf4-2792-42d8-9566-5419d9644edf
+			defaultHierarchy: LocalDateTable_d5addce2-921c-4ec7-9f72-42e5cd6bbe80.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column grn_id
+		dataType: string
+		lineageTag: d82bfaf8-0958-43a9-8a94-8d42d874d429
+		summarizeBy: none
+		sourceColumn: grn_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column receipt_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1f089f16-7b10-4658-9148-61bb0ad0de51
+		summarizeBy: none
+		sourceColumn: receipt_date
+
+		variation Variation
+			isDefault
+			relationship: 0ea259a7-8718-4d6e-b675-72e328aaad69
+			defaultHierarchy: LocalDateTable_365eb28e-2889-43af-95d5-2cc4d5fe7e25.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column invoice_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fd8a546c-a102-4717-8f11-f880495e4afa
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column due_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2f738290-3e84-4756-9f4f-bb71fc3edc0c
+		summarizeBy: none
+		sourceColumn: due_date
+
+		variation Variation
+			isDefault
+			relationship: b62ed901-bfa1-480c-a155-cab1892464c8
+			defaultHierarchy: LocalDateTable_e45de49c-3cfe-4cd9-b080-2df94e736cff.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column payment_id
+		dataType: string
+		lineageTag: 2fc1d743-b1ff-4ca4-9d77-d06ea7538a5f
+		summarizeBy: none
+		sourceColumn: payment_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b3cfafe2-c8ac-4a5a-ab8b-7f44031865a5
+		summarizeBy: none
+		sourceColumn: payment_date
+
+		variation Variation
+			isDefault
+			relationship: 8ff9f487-6455-4198-8b45-439124fd8835
+			defaultHierarchy: LocalDateTable_29e26af2-2d2a-4c67-b0d3-bd69678e6fe2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ordered_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 51252144-f3e6-44df-bd79-ba05d5bdbb17
+		summarizeBy: sum
+		sourceColumn: ordered_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column received_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 63267b6e-1345-4110-ac69-cf9a9ff84324
+		summarizeBy: sum
+		sourceColumn: received_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column damaged_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: c90bb102-d0bd-4e18-bde6-9614e0e5048b
+		summarizeBy: sum
+		sourceColumn: damaged_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column billed_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 68340b88-28ef-42ce-ae6a-da8c6c42d0e6
+		summarizeBy: sum
+		sourceColumn: billed_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_unit_price_sar
+		dataType: double
+		lineageTag: 7fbb1b1f-83e7-4331-86d8-edd21e906629
+		summarizeBy: sum
+		sourceColumn: po_unit_price_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invoice_unit_price_sar
+		dataType: double
+		lineageTag: 570c4fc4-2689-43e0-aee1-178eff44dea1
+		summarizeBy: sum
+		sourceColumn: invoice_unit_price_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column po_total_sar
+		dataType: double
+		lineageTag: f77c6b45-ab39-4b34-94c2-8cc2aad3d63d
+		summarizeBy: sum
+		sourceColumn: po_total_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invoice_net_sar
+		dataType: double
+		lineageTag: f4f332bf-b886-45ee-90d4-da60171769cf
+		summarizeBy: sum
+		sourceColumn: invoice_net_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat_sar
+		dataType: double
+		lineageTag: 367e8cf8-f57f-4ad0-b141-776c4dd7feff
+		summarizeBy: sum
+		sourceColumn: vat_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column invoice_gross_sar
+		dataType: double
+		lineageTag: d2d38771-4547-444e-8480-b9b9d41d2737
+		summarizeBy: sum
+		sourceColumn: invoice_gross_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paid_amount_sar
+		dataType: double
+		lineageTag: 0eadb666-0479-4c6b-a162-9df467998813
+		summarizeBy: sum
+		sourceColumn: paid_amount_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_taken_sar
+		dataType: double
+		lineageTag: 206dae6a-7992-415b-97c9-6ef47915e0a3
+		summarizeBy: sum
+		sourceColumn: discount_taken_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column po_is_approved
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8cbad8d9-8182-4d3b-8d28-4896f29d0ae2
+		summarizeBy: none
+		sourceColumn: po_is_approved
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_duplicate_attempt
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7990bd80-eb6c-4e0f-8360-302dc10ac53d
+		summarizeBy: none
+		sourceColumn: is_duplicate_attempt
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_missing_grn
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: aa1aecc3-2d05-4858-88d3-bc06da38c901
+		summarizeBy: none
+		sourceColumn: is_missing_grn
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_price_overcharge
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 284863cd-f87e-4ffe-9be4-af625e9a5fc6
+		summarizeBy: none
+		sourceColumn: has_price_overcharge
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_qty_variance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 64dc6d53-9034-4608-8969-cd04c6089c92
+		summarizeBy: none
+		sourceColumn: has_qty_variance
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_slippage_days
+		dataType: int64
+		formatString: 0
+		lineageTag: aee7fe15-49ee-4f33-b313-960726404a7b
+		summarizeBy: sum
+		sourceColumn: delivery_slippage_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_status
+		dataType: string
+		lineageTag: 3cd6a105-ce76-4e89-ab74-ed3de0956fa4
+		summarizeBy: none
+		sourceColumn: match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column blocked_risk_sar
+		dataType: double
+		lineageTag: c32e1825-f680-4d5d-9701-f34d5515a061
+		summarizeBy: sum
+		sourceColumn: blocked_risk_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_status
+		dataType: string
+		lineageTag: 6acd8b9c-9235-4a43-ac35-3948a6fac362
+		summarizeBy: none
+		sourceColumn: payment_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Three_Way_Match = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "gulf_erp_dw"),
+				    gold_mart_three_way_match = Source{[Schema="gold",Item="mart_three_way_match"]}[Data]
+				in
+				    gold_mart_three_way_match
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

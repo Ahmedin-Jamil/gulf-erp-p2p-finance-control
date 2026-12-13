@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "gulf_erp_control_tower"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "cc33441a-10bc-4dc3-9aae-b300e64faf41"
+  }
+}

@@ -1,0 +1,83 @@
+table Dim_Vendors
+	lineageTag: 1831b84e-b218-44f4-a799-6f92837cb5e9
+
+	column vendor_id
+		dataType: string
+		lineageTag: 10832d12-dde1-42fb-86ee-b9a684658a67
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: c4fe542c-2552-44a6-8384-1e583381cac0
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 9fe63561-f371-45a8-9fb1-20fe5fbed18a
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: 8a173b79-ac15-4d78-a9bc-092f4532a065
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_terms_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 25c6d614-1621-43db-a572-069b35281ad7
+		summarizeBy: sum
+		sourceColumn: payment_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column early_discount_pct
+		dataType: double
+		lineageTag: 9ad85177-96fe-4243-9c07-ae8832432315
+		summarizeBy: sum
+		sourceColumn: early_discount_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vendor_tier
+		dataType: string
+		lineageTag: 91eb136d-ff4a-4ae3-8ca5-302e5942ad2e
+		summarizeBy: none
+		sourceColumn: vendor_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column tax_id
+		dataType: string
+		lineageTag: 25e79bc5-20a7-4d9a-a1c7-7ab303387506
+		summarizeBy: none
+		sourceColumn: tax_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Vendors = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "gulf_erp_dw"),
+				    gold_dim_vendors = Source{[Schema="gold",Item="dim_vendors"]}[Data]
+				in
+				    gold_dim_vendors
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

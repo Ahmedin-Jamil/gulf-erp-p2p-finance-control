@@ -1,0 +1,42 @@
+table Dim_Cost_Centers
+	lineageTag: dbd927a3-734f-4897-a971-31c26b5cb41c
+
+	column cost_center_id
+		dataType: string
+		lineageTag: 91ecb834-5d41-468f-8e1e-5683a632ee87
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center_name
+		dataType: string
+		lineageTag: 0f2d09f0-901f-41a0-9cea-cbf3c5c24e29
+		summarizeBy: none
+		sourceColumn: cost_center_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column annual_budget_baseline_sar
+		dataType: double
+		lineageTag: b8bab46d-9c69-4d31-bad3-50ff61615a7c
+		summarizeBy: sum
+		sourceColumn: annual_budget_baseline_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Cost_Centers = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "gulf_erp_dw"),
+				    gold_dim_cost_centers = Source{[Schema="gold",Item="dim_cost_centers"]}[Data]
+				in
+				    gold_dim_cost_centers
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

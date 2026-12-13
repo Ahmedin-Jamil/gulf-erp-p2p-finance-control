@@ -1,0 +1,90 @@
+table _Measures
+	lineageTag: 16df5368-c49c-4d03-98d8-00a32339267f
+
+	measure 'Total Invoices' = COUNTROWS(Fact_Three_Way_Match)
+		formatString: 0
+		lineageTag: 378dd2ef-c1a5-4727-a688-26be2881bc73
+
+	measure 'Valid Invoiced Spend SAR' = CALCULATE(SUM(Fact_Three_Way_Match[invoice_net_sar]), Fact_Three_Way_Match[is_duplicate_attempt] = FALSE())
+		lineageTag: 49e2710d-66e1-4f0e-b80b-3d852f59ef6b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'PO Spend by Order Date SAR' = CALCULATE(SUM(Fact_Three_Way_Match[po_total_sar]), USERELATIONSHIP(Dim_Date[date_key], Fact_Three_Way_Match[po_date]), Fact_Three_Way_Match[is_duplicate_attempt] = FALSE())
+		lineageTag: 93548811-a342-4e2f-9f28-b1024464ac93
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Budget SAR' = SUM(Fact_Budget_Variance[budget_sar])
+		lineageTag: 9646d411-e67b-43bd-87d0-8b56137cb0b3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Actual Spend SAR' = SUM(Fact_Budget_Variance[actual_invoiced_net_sar])
+		lineageTag: b310dca2-c134-40be-ab5d-fc20fc19982e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Budget Variance %' = DIVIDE([Budget Actual Spend SAR] - [Total Budget SAR], [Total Budget SAR], 0)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 46b7b2ac-86fd-4c5c-b0dd-7d7fde7fd2e1
+
+	measure 'MoM Invoiced Spend %' = VAR PrevMonth = CALCULATE([Valid Invoiced Spend SAR], DATEADD(Dim_Date[date_key], -1, MONTH)) RETURN DIVIDE([Valid Invoiced Spend SAR] - PrevMonth, PrevMonth, BLANK())
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 92422b04-4778-4d86-9f89-d469c34eabed
+
+	measure 'Blocked Risk SAR' = SUM(Fact_Three_Way_Match[blocked_risk_sar])
+		lineageTag: ea4059ae-0c4b-4632-bc95-c1ff5818f3ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Exception Invoices' = CALCULATE([Total Invoices], Fact_Three_Way_Match[match_status] <> "Clean 3-Way Match")
+		formatString: 0
+		lineageTag: 80f11822-77de-494b-85c9-bd2531de4375
+
+	measure 'Exception Rate %' = DIVIDE([Exception Invoices], [Total Invoices], 0)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: a685222b-6fba-4a85-9f00-afa61edc8fbf
+
+	measure 'Avg Delivery Slippage Days' = AVERAGE(Fact_Three_Way_Match[delivery_slippage_days])
+		lineageTag: 2d1fe186-bfc5-4e66-9513-b41b15a2a8d8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Payable SAR' = SUM(Fact_AP_Aging[open_payable_sar])
+		lineageTag: 3ffe231c-b0b6-41a4-96c1-d723496de744
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overdue AP (>30d) SAR' = CALCULATE([Open Payable SAR], Fact_AP_Aging[days_overdue] > 30)
+		lineageTag: 2a585825-a33f-4521-abf4-58bda505faee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Disputed Open AP SAR' = SUM(Fact_AP_Aging[blocked_risk_sar])
+		lineageTag: 0aee910c-fef8-4639-a415-0d0b83f0c3f1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Missed Early Discounts SAR' = SUM(Fact_AP_Aging[missed_early_discount_sar])
+		lineageTag: 78e653e8-7dd2-4347-93de-40467d88582f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Remaining SAR' = [Total Budget SAR] - [Budget Actual Spend SAR]
+		lineageTag: a18373da-beed-41f6-b998-7c12d26c74d4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

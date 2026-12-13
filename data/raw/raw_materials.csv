@@ -1,0 +1,31 @@
+material_id,material_name,material_group,uom,standard_unit_cost_sar,preferred_vendor_id
+MAT-101,Carbon Steel Gate Valve 4-Inch,Piping & Valves,EA,1450.0,VND-001
+MAT-102,Seamless Schedule-80 Pipe 6m,Piping & Valves,M,420.0,VND-001
+MAT-103,Stainless Check Valve 2-Inch,Piping & Valves,EA,890.0,VND-002
+MAT-104,Forged Weld-Neck Flange DN100,Piping & Valves,EA,310.0,VND-009
+MAT-105,High-Pressure Butterfly Valve,Piping & Valves,EA,1980.0,VND-015
+MAT-106,Duplex Gasket Kit ANSI 300,Piping & Valves,SET,165.0,VND-002
+MAT-201,Industrial PLC I/O Module 24VDC,Electrical & Controls,EA,2650.0,VND-003
+MAT-202,Variable Frequency Drive 15kW,Electrical & Controls,EA,4800.0,VND-003
+MAT-203,Pressure Transmitter 4-20mA,Electrical & Controls,EA,1320.0,VND-007
+MAT-204,Explosion-Proof Junction Box,Electrical & Controls,EA,540.0,VND-014
+MAT-205,Armored Control Cable 100m,Electrical & Controls,ROLL,1180.0,VND-014
+MAT-206,Ultrasonic Flow Sensor DN80,Electrical & Controls,EA,3450.0,VND-007
+MAT-301,Fire-Retardant Coverall Class-2,PPE & Safety,EA,215.0,VND-004
+MAT-302,H2S Portable Gas Detector,PPE & Safety,EA,1850.0,VND-004
+MAT-303,Steel-Toe Safety Boot S3,PPE & Safety,PAIR,290.0,VND-013
+MAT-304,Full-Face Respirator Cartridge Pack,PPE & Safety,BOX,460.0,VND-004
+MAT-305,Lockout Tagout Master Station,PPE & Safety,KIT,780.0,VND-016
+MAT-401,Hydraulic Gear Pump 45cc,Hydraulic Spare Parts,EA,3150.0,VND-005
+MAT-402,High-Pressure Hydraulic Hose 2m,Hydraulic Spare Parts,EA,380.0,VND-005
+MAT-403,Centrifugal Seal Assembly,Hydraulic Spare Parts,SET,2420.0,VND-012
+MAT-404,Heavy-Duty Spherical Bearing,Hydraulic Spare Parts,EA,640.0,VND-011
+MAT-405,Pneumatic Actuator Double-Acting,Hydraulic Spare Parts,EA,2290.0,VND-012
+MAT-406,Aftermarket Compressor Filter Kit,Hydraulic Spare Parts,KIT,1420.0,VND-006
+MAT-407,Cast Iron Valve Housing Blank,Hydraulic Spare Parts,EA,1680.0,VND-010
+MAT-501,Heavy-Duty Pallet Wrap 20um,Packaging & Consumables,CASE,195.0,VND-008
+MAT-502,Industrial Synthetic Gear Oil 20L,Packaging & Consumables,DRUM,680.0,VND-013
+MAT-503,Steel Strapping Coil 19mm,Packaging & Consumables,COIL,245.0,VND-008
+MAT-504,Thermal Barcode Labels (5000/Roll),Packaging & Consumables,BOX,140.0,VND-016
+MAT-505,Corrosion Inhibitor Spray (12-Pack),Packaging & Consumables,CASE,980.0,VND-010
+MAT-506,Grease Cartridge Lithium EP2 (24/Box),Packaging & Consumables,BOX,1120.0,VND-006

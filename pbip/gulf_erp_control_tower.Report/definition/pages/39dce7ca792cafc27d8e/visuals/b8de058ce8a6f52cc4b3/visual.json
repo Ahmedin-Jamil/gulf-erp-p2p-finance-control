@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "b8de058ce8a6f52cc4b3",
+  "position": {
+    "x": 681.978680217456,
+    "y": 81.97697690593462,
+    "z": 6000,
+    "height": 78.4885949099374,
+    "width": 277.32636868177883,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "PO Spend by Order Date SAR"
+                }
+              },
+              "queryRef": "_Measures.PO Spend by Order Date SAR",
+              "nativeQueryRef": "PO Spend by Order Date SAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

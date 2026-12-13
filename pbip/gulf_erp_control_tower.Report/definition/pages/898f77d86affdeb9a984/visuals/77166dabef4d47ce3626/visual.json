@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "77166dabef4d47ce3626",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 140.69547095742362,
+    "width": 453.91038844597381,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Open Payable SAR"
+                }
+              },
+              "queryRef": "_Measures.Open Payable SAR",
+              "nativeQueryRef": "Open Payable SAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7a1f6118d879952a0171",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Open Payable SAR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

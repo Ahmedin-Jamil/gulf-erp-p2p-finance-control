@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.env
+~$*.pbix
+~$*.xlsx
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/editorSettings.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,267 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "8dbe179f61d52fc5ddff",
+  "position": {
+    "x": 0,
+    "y": 673.257725227463,
+    "z": 2003,
+    "height": 406.39650253367586,
+    "width": 1920.3542887964684,
+    "tabOrder": 2003
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_AP_Aging"
+                    }
+                  },
+                  "Property": "invoice_id"
+                }
+              },
+              "queryRef": "Fact_AP_Aging.invoice_id",
+              "nativeQueryRef": "invoice_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Vendors"
+                    }
+                  },
+                  "Property": "vendor_name"
+                }
+              },
+              "queryRef": "Dim_Vendors.vendor_name",
+              "nativeQueryRef": "vendor_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_AP_Aging"
+                    }
+                  },
+                  "Property": "due_date"
+                }
+              },
+              "queryRef": "Fact_AP_Aging.due_date",
+              "nativeQueryRef": "due_date",
+              "displayName": "Days Overdue"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact_AP_Aging"
+                        }
+                      },
+                      "Property": "days_overdue"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Fact_AP_Aging.days_overdue)",
+              "nativeQueryRef": "Sum of days_overdue"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Fact_AP_Aging"
+                        }
+                      },
+                      "Property": "open_payable_sar"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(Fact_AP_Aging.open_payable_sar)",
+              "nativeQueryRef": "Open Payable (SAR)",
+              "displayName": "Open Payable (SAR)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_AP_Aging"
+                    }
+                  },
+                  "Property": "match_status"
+                }
+              },
+              "queryRef": "Fact_AP_Aging.match_status",
+              "nativeQueryRef": "match_status"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "Fact_AP_Aging"
+                      }
+                    },
+                    "Property": "days_overdue"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cc5a6ddfde1b27a55de1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_AP_Aging"
+              }
+            },
+            "Property": "invoice_id"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "96e787c53c05323e5fa9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Vendors"
+              }
+            },
+            "Property": "vendor_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "a8855d3b90c94ac5f756",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_AP_Aging"
+                  }
+                },
+                "Property": "days_overdue"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a3c908a1f25be6d8e41d",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Fact_AP_Aging"
+                  }
+                },
+                "Property": "open_payable_sar"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "995fb5a3a6cd93cacf2e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_AP_Aging"
+              }
+            },
+            "Property": "match_status"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

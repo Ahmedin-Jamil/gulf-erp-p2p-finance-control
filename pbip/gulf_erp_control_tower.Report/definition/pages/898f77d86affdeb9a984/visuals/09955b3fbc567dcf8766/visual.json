@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "09955b3fbc567dcf8766",
+  "position": {
+    "x": 939.64475246565064,
+    "y": 0,
+    "z": 2000,
+    "height": 140.69547095742362,
+    "width": 460.61017277727973,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Disputed Open AP SAR"
+                }
+              },
+              "queryRef": "_Measures.Disputed Open AP SAR",
+              "nativeQueryRef": "Disputed Open AP SAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1cebb0acae7d3cf70528",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Disputed Open AP SAR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

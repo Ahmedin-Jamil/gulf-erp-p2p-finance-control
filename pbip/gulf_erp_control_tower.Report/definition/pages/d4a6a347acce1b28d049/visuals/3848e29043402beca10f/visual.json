@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3848e29043402beca10f",
+  "position": {
+    "x": 692,
+    "y": 80,
+    "z": 7000,
+    "height": 106,
+    "width": 228,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Delivery Slippage Days"
+                }
+              },
+              "queryRef": "_Measures.Avg Delivery Slippage Days",
+              "nativeQueryRef": "Avg Delivery Slippage Days"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

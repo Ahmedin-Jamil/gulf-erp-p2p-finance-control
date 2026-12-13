@@ -1,0 +1,33 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dim_Cost_Centers","Dim_Date","Dim_Materials","Dim_Vendors","Fact_AP_Aging","Fact_Budget_Variance","Fact_Three_Way_Match","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Dim_Cost_Centers
+ref table Dim_Date
+ref table DateTableTemplate_79983ec9-04a9-4317-827e-0241332ef5ea
+ref table Dim_Materials
+ref table Dim_Vendors
+ref table Fact_AP_Aging
+ref table LocalDateTable_96e44115-114e-4c6d-b8d0-11e525d7f1ec
+ref table LocalDateTable_1e9a8cc7-c0a6-42a9-8870-30f08766cbb5
+ref table Fact_Budget_Variance
+ref table Fact_Three_Way_Match
+ref table LocalDateTable_d5addce2-921c-4ec7-9f72-42e5cd6bbe80
+ref table LocalDateTable_365eb28e-2889-43af-95d5-2cc4d5fe7e25
+ref table LocalDateTable_e45de49c-3cfe-4cd9-b080-2df94e736cff
+ref table LocalDateTable_29e26af2-2d2a-4c67-b0d3-bd69678e6fe2
+ref table _Measures
+
+ref cultureInfo en-US
+

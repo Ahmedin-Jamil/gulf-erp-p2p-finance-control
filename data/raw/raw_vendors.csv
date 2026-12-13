@@ -1,0 +1,17 @@
+vendor_id,vendor_name,city,country,payment_terms_days,early_discount_pct,vendor_tier,tax_id
+VND-001,Al-Majd Industrial Piping Co.,Dammam,Saudi Arabia,30,0.02,Strategic,300112233400003
+VND-002,Arabian Gulf Valves & Fittings,Jubail,Saudi Arabia,45,0.02,Strategic,300223344500003
+VND-003,Riyadh Power & Controls Ltd., Ryadh,Saudi Arabia,30,0.0,Strategic,300334455600003
+VND-004,Jeddah Safety & PPE Trading, jeddah,Saudi Arabia,30,0.02,Approved,300445566700003
+VND-005,  eastern province hydraulics ,dammam ,Saudi Arabia,45,0.0,Approved,300556677800003
+VND-006,Desert Horizon Heavy Parts, Ryadh,Saudi Arabia,60,0.0,Probation,300667788900003
+VND-007,REDSEA AUTOMATION & SENSORS,Jeddah,Saudi Arabia,30,0.02,Approved,300778899000003
+VND-008,Najd Packaging & Consumables,Riyadh,Saudi Arabia,15,0.0,Approved,300889900100003
+VND-009,Emirates Steel & Flanges LLC,Dubai,UAE,45,0.02,Strategic,100990011200003
+VND-010,Sinochem Industrial Imports,Shanghai,China,60,0.0,Probation,900112233400001
+VND-011,Qassim Bearings & Fasteners,riyadh ,Saudi Arabia,30,0.0,Approved,301122334400003
+VND-012,Rheinland Precision Pumps GmbH,Hamburg  ,Germany,45,0.02,Strategic,DE812345678
+VND-013,Yanbu Marine & Industrial Supply,Jeddah,Saudi Arabia,30,0.0,Approved,301344556600003
+VND-014,JUBAIL ELECTRO-MECHANICAL CORP.,Jubail,Saudi Arabia,45,0.02,Approved,301455667700003
+VND-015,Deccan Valve Works Pvt.,Pune,India,60,0.0,Probation,IN27AABCU9603R1
+VND-016,  hejaz logistics hardware co. ,Jeddah,Saudi Arabia,30,0.0,Approved,301677889900003

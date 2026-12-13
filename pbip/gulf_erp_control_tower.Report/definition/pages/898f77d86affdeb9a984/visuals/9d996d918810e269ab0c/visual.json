@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9d996d918810e269ab0c",
+  "position": {
+    "x": 1400.2549252429303,
+    "y": 0,
+    "z": 2001,
+    "height": 140.69547095742362,
+    "width": 519.23328567620626,
+    "tabOrder": 2001
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Missed Early Discounts SAR"
+                }
+              },
+              "queryRef": "_Measures.Missed Early Discounts SAR",
+              "nativeQueryRef": "Missed Early Discounts SAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "39158ffd7b8c4fa67874",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Missed Early Discounts SAR"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

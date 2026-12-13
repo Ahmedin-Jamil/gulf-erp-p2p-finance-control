@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "ff0185bf0e1ba640c145",
+  "position": {
+    "x": 322,
+    "y": 80,
+    "z": 6000,
+    "height": 106,
+    "width": 182,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Blocked Risk SAR"
+                }
+              },
+              "queryRef": "_Measures.Blocked Risk SAR",
+              "nativeQueryRef": "Blocked Risk SAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

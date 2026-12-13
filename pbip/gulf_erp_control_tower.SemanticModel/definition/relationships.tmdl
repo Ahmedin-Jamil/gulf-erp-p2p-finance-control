@@ -1,0 +1,72 @@
+relationship e9b0831d-1257-4d73-b53d-eef03fa4a29b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_AP_Aging.invoice_date
+	toColumn: LocalDateTable_96e44115-114e-4c6d-b8d0-11e525d7f1ec.Date
+
+relationship 65277968-eb61-4e6b-bcb8-fede415ef1ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_AP_Aging.as_of_date
+	toColumn: LocalDateTable_1e9a8cc7-c0a6-42a9-8870-30f08766cbb5.Date
+
+relationship 7c8cddf4-2792-42d8-9566-5419d9644edf
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Three_Way_Match.promised_delivery_date
+	toColumn: LocalDateTable_d5addce2-921c-4ec7-9f72-42e5cd6bbe80.Date
+
+relationship 0ea259a7-8718-4d6e-b675-72e328aaad69
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Three_Way_Match.receipt_date
+	toColumn: LocalDateTable_365eb28e-2889-43af-95d5-2cc4d5fe7e25.Date
+
+relationship b62ed901-bfa1-480c-a155-cab1892464c8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Three_Way_Match.due_date
+	toColumn: LocalDateTable_e45de49c-3cfe-4cd9-b080-2df94e736cff.Date
+
+relationship 8ff9f487-6455-4198-8b45-439124fd8835
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Fact_Three_Way_Match.payment_date
+	toColumn: LocalDateTable_29e26af2-2d2a-4c67-b0d3-bd69678e6fe2.Date
+
+relationship AutoDetected_3d7f3d26-54c5-44cc-98a3-a1302bbaa6f8
+	fromColumn: Fact_AP_Aging.cost_center_id
+	toColumn: Dim_Cost_Centers.cost_center_id
+
+relationship AutoDetected_8a032e8d-407e-4ceb-8829-1c78711f788c
+	fromColumn: Fact_Budget_Variance.cost_center_id
+	toColumn: Dim_Cost_Centers.cost_center_id
+
+relationship AutoDetected_d7147e78-12c7-4eaf-9a4c-994c94e18ffb
+	fromColumn: Fact_Three_Way_Match.cost_center_id
+	toColumn: Dim_Cost_Centers.cost_center_id
+
+relationship AutoDetected_71f92b2b-1925-4420-be9f-e8d8d470f8cd
+	fromColumn: Fact_Three_Way_Match.material_id
+	toColumn: Dim_Materials.material_id
+
+relationship AutoDetected_785041f4-64cf-4295-98d3-5224783cf051
+	fromColumn: Fact_AP_Aging.vendor_id
+	toColumn: Dim_Vendors.vendor_id
+
+relationship AutoDetected_1da0f60c-e46a-4b22-b4f6-eced672efb7a
+	fromColumn: Fact_Three_Way_Match.vendor_id
+	toColumn: Dim_Vendors.vendor_id
+
+relationship 550fe756-26ec-9de8-e79a-70cf78addd3c
+	fromColumn: Fact_Three_Way_Match.invoice_date
+	toColumn: Dim_Date.date_key
+
+relationship 99f8b025-eea5-79d1-da6d-0cc80bd3552f
+	isActive: false
+	fromColumn: Fact_Three_Way_Match.po_date
+	toColumn: Dim_Date.date_key
+
+relationship e9afa371-24fa-e24d-0606-f065e010aaec
+	fromColumn: Fact_Budget_Variance.budget_month_date
+	toColumn: Dim_Date.date_key
+
+relationship 7e0efb24-355c-33d2-1068-578778b9e902
+	isActive: false
+	fromColumn: Fact_AP_Aging.due_date
+	toColumn: Dim_Date.date_key
+

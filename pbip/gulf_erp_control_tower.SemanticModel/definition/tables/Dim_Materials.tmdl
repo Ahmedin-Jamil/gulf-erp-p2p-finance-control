@@ -1,0 +1,66 @@
+table Dim_Materials
+	lineageTag: 840c45aa-af76-4f6f-b02f-c3480695d406
+
+	column material_id
+		dataType: string
+		lineageTag: b7b3f2dd-4d7b-4209-85f0-d1a153023553
+		summarizeBy: none
+		sourceColumn: material_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column material_name
+		dataType: string
+		lineageTag: 80d0a073-14c7-49ef-a97c-0135197b364b
+		summarizeBy: none
+		sourceColumn: material_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column material_group
+		dataType: string
+		lineageTag: 88e3491a-28b3-4435-a0b0-8121a530eb85
+		summarizeBy: none
+		sourceColumn: material_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column uom
+		dataType: string
+		lineageTag: 90edb6ab-074e-44c5-8d53-e213dc27d352
+		summarizeBy: none
+		sourceColumn: uom
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_unit_cost_sar
+		dataType: double
+		lineageTag: d0dfdf1a-1997-4467-9e99-c3934d0c90f4
+		summarizeBy: none
+		sourceColumn: standard_unit_cost_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preferred_vendor_id
+		dataType: string
+		lineageTag: a430db97-d41e-4022-9eca-6531f4f30bc3
+		summarizeBy: none
+		sourceColumn: preferred_vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Materials = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "gulf_erp_dw"),
+				    gold_dim_materials = Source{[Schema="gold",Item="dim_materials"]}[Data]
+				in
+				    gold_dim_materials
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

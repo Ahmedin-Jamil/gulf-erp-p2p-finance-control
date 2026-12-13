@@ -1,0 +1,188 @@
+table Fact_AP_Aging
+	lineageTag: 0237aaaf-8000-423c-abd2-d233b1b3265c
+
+	column invoice_id
+		dataType: string
+		lineageTag: 8afd79af-173d-4900-9131-08086d557803
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_invoice_ref
+		dataType: string
+		lineageTag: f8e926c2-66b2-46a9-a0c2-6acfe1370d77
+		summarizeBy: none
+		sourceColumn: vendor_invoice_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column po_id
+		dataType: string
+		lineageTag: e8c58b92-e135-4ec1-b22c-dec5f800f497
+		summarizeBy: none
+		sourceColumn: po_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		lineageTag: 57cf56f1-169d-4f63-9a4a-e16286fb731d
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column cost_center_id
+		dataType: string
+		lineageTag: f529b628-a3d5-407d-85ed-6c13a35547ca
+		summarizeBy: none
+		sourceColumn: cost_center_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 152dfdbe-a042-45b5-bbb9-5b835a3357b2
+		summarizeBy: none
+		sourceColumn: invoice_date
+
+		variation Variation
+			isDefault
+			relationship: e9b0831d-1257-4d73-b53d-eef03fa4a29b
+			defaultHierarchy: LocalDateTable_96e44115-114e-4c6d-b8d0-11e525d7f1ec.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column due_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: af68642b-1318-4741-a7d1-d49bdc08ca55
+		summarizeBy: none
+		sourceColumn: due_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column as_of_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2fe92094-827d-4396-8049-5ed489e30700
+		summarizeBy: none
+		sourceColumn: as_of_date
+
+		variation Variation
+			isDefault
+			relationship: 65277968-eb61-4e6b-bcb8-fede415ef1ae
+			defaultHierarchy: LocalDateTable_1e9a8cc7-c0a6-42a9-8870-30f08766cbb5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column days_overdue
+		dataType: int64
+		formatString: 0
+		lineageTag: dac567e6-b334-471c-98b9-73febab22581
+		summarizeBy: none
+		sourceColumn: days_overdue
+
+		annotation SummarizationSetBy = User
+
+	column aging_bucket
+		dataType: string
+		lineageTag: 5b7ddced-1572-4e99-826d-6d3420bc471c
+		summarizeBy: none
+		sourceColumn: aging_bucket
+		sortByColumn: aging_sort_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column aging_sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e475c71-cab6-44b0-96ea-f71012c608ac
+		summarizeBy: sum
+		sourceColumn: aging_sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column match_status
+		dataType: string
+		lineageTag: 07d2700b-dcb2-44ed-bab0-193dfd2362f6
+		summarizeBy: none
+		sourceColumn: match_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_net_sar
+		dataType: double
+		lineageTag: e17fe3dd-9c6f-4e24-8c00-a8c8acd25e73
+		summarizeBy: sum
+		sourceColumn: invoice_net_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vat_sar
+		dataType: double
+		lineageTag: fe6fd2a8-2e16-4054-a316-e639a94dcbd9
+		summarizeBy: sum
+		sourceColumn: vat_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column open_payable_sar
+		dataType: double
+		lineageTag: e980add5-2b1a-4ec7-b284-ed43984836b6
+		summarizeBy: sum
+		sourceColumn: open_payable_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column blocked_risk_sar
+		dataType: double
+		lineageTag: d314b81a-86e9-44af-8c09-0a903a0d27df
+		summarizeBy: sum
+		sourceColumn: blocked_risk_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column missed_early_discount_sar
+		dataType: double
+		lineageTag: 337f6af7-7c1a-48d7-ab2f-7e2da0988696
+		summarizeBy: sum
+		sourceColumn: missed_early_discount_sar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Fact_AP_Aging = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost:5432", "gulf_erp_dw"),
+				    gold_mart_ap_aging = Source{[Schema="gold",Item="mart_ap_aging"]}[Data]
+				in
+				    gold_mart_ap_aging
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

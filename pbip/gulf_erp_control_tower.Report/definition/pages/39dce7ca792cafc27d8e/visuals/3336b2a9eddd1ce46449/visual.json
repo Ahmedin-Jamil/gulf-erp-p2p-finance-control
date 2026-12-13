@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "3336b2a9eddd1ce46449",
+  "position": {
+    "x": 214.53549275382889,
+    "y": 80.232785907936,
+    "z": 4000,
+    "height": 80.232785907936,
+    "width": 244.18673971980525,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Valid Invoiced Spend SAR"
+                }
+              },
+              "queryRef": "_Measures.Valid Invoiced Spend SAR",
+              "nativeQueryRef": "Valid Invoiced Spend SAR"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
