@@ -1,5 +1,7 @@
 # Gulf Industrial Supply Co. — Enterprise ERP Procure-to-Pay (P2P) & Finance Control System
 
+**[Live Interactive Power BI Dashboard (No Login Required)](https://app.powerbi.com/view?r=eyJrIjoiZTVlNGM5NGItMWEwNS00OTIyLWE5YzAtODE4MjRiZGJiMjJiIiwidCI6ImE1MTVlN2M0LThjZjctNGY5Ny1iMjNiLTk2NDkxNjQ1ZjdmMCIsImMiOjEwfQ%3D%3D&pageName=d4a6a347acce1b28d049)**
+
 End-to-end **PostgreSQL Medallion Data Warehouse (`Bronze -> Silver -> Gold`)** and **Power BI Control Tower (`.pbip` TMDL + `.pbix`)** auditing **5,539** raw Saudi B2B Procure-to-Pay records (`FY 2025-01` through `FY 2026-11`, as-of `2026-12-09`) across Purchase Orders, Goods Receipts, Vendor Invoices, Payments, and Cost Center Budgets.
 
 ---
