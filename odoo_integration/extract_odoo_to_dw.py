@@ -104,7 +104,8 @@ def extract_from_odoo(odoo: OdooExtractor) -> dict[str, list[tuple[Any, ...]]]:
     for p in partners:
         v_code = (p["ref"] or f"VND-ODOO-{p['id']:03d}").strip()
         partner_id_to_code[p["id"]] = v_code
-        kv = parse_kv_notes(p.get("comment"))
+        raw_comment = re.sub(r"<[^>]+>", "", str(p.get("comment") or "")).strip()
+        kv = parse_kv_notes(raw_comment)
 
         tier = kv.get("vendor_tier", "")
         if not tier:
@@ -113,7 +114,9 @@ def extract_from_odoo(odoo: OdooExtractor) -> dict[str, list[tuple[Any, ...]]]:
                 if "Tier:" in cname:
                     tier = cname.split("Tier:", 1)[1].strip()
                     break
-        tier = tier or "Approved"
+        if not tier:
+            m_tier = re.search(r"Vendor Tier:\s*([A-Za-z]+)", raw_comment)
+            tier = m_tier.group(1).strip() if m_tier else "Approved"
 
         days_str = kv.get("payment_terms_days", "")
         if days_str.isdigit():
@@ -124,7 +127,11 @@ def extract_from_odoo(odoo: OdooExtractor) -> dict[str, list[tuple[Any, ...]]]:
         else:
             terms_days = 30
 
-        disc_pct = float(kv.get("early_discount_pct", "0.0"))
+        if "early_discount_pct" in kv:
+            disc_pct = float(kv["early_discount_pct"])
+        else:
+            m_disc = re.search(r"Early Payment Discount:\s*(\d+(?:\.\d+)?)%", raw_comment)
+            disc_pct = round(float(m_disc.group(1)) / 100.0, 4) if m_disc else 0.0
         city = (p.get("city") or "Dammam")
         country = p["country_id"][1] if p.get("country_id") else "Saudi Arabia"
         tax_id = (p.get("vat") or "300000000000003").strip()
@@ -162,21 +169,36 @@ def extract_from_odoo(odoo: OdooExtractor) -> dict[str, list[tuple[Any, ...]]]:
         for pt in pick_types
     }
 
-    # 4. Materials (Storable Products)
+    # 4. Materials (Storable Products — read native UoM & product.supplierinfo)
+    supplier_rows = odoo.search_read(
+        "product.supplierinfo",
+        [],
+        ["id", "product_tmpl_id", "partner_id", "sequence"],
+    )
+    tmpl_to_pref_vendor: dict[int, str] = {}
+    for row in sorted(supplier_rows, key=lambda r: (r.get("sequence", 10), r["id"])):
+        tmpl_id = row["product_tmpl_id"][0]
+        v_id = row["partner_id"][0]
+        if tmpl_id not in tmpl_to_pref_vendor and v_id in partner_id_to_code:
+            tmpl_to_pref_vendor[tmpl_id] = partner_id_to_code[v_id]
+
     products = odoo.search_read(
         "product.product",
         [["purchase_ok", "=", True]],
-        ["id", "default_code", "name", "categ_id", "uom_id", "standard_price", "description_purchase"],
+        ["id", "default_code", "name", "product_tmpl_id", "categ_id", "uom_id", "standard_price"],
     )
+    uom_labels = {"UNITS": "EA", "UNIT": "EA", "EACH": "EA", "M": "M", "SET": "SET"}
     prod_id_to_code: dict[int, str] = {}
     raw_materials: list[tuple[Any, ...]] = []
+    valid_vendor_codes = {v[0] for v in raw_vendors}
     for prod in products:
         m_code = (prod["default_code"] or f"MAT-ODOO-{prod['id']:03d}").strip()
         prod_id_to_code[prod["id"]] = m_code
-        kv = parse_kv_notes(prod.get("description_purchase"))
-        uom = kv.get("uom") or (prod["uom_id"][1].upper()[:8] if prod.get("uom_id") else "EA")
-        pref_v = kv.get("preferred_vendor", default_vendor_code)
-        if pref_v not in {v[0] for v in raw_vendors}:
+        raw_uom = (prod["uom_id"][1].strip().upper() if prod.get("uom_id") else "EA")
+        uom = uom_labels.get(raw_uom, raw_uom[:8])
+        tmpl_id = prod["product_tmpl_id"][0] if prod.get("product_tmpl_id") else None
+        pref_v = tmpl_to_pref_vendor.get(tmpl_id, default_vendor_code) if tmpl_id else default_vendor_code
+        if pref_v not in valid_vendor_codes:
             pref_v = default_vendor_code
         grp = prod["categ_id"][1] if prod.get("categ_id") else "Industrial Supplies"
         std_cost = round(float(prod.get("standard_price") or 100.0), 2)
@@ -259,7 +281,7 @@ def extract_from_odoo(odoo: OdooExtractor) -> dict[str, list[tuple[Any, ...]]]:
     pickings = odoo.search_read(
         "stock.picking",
         [["state", "=", "done"], ["picking_type_code", "=", "incoming"]],
-        ["id", "name", "date_done", "origin", "picking_type_id"],
+        ["id", "name", "date_done", "origin", "note", "picking_type_id"],
     )
     pick_map = {pk["id"]: pk for pk in pickings}
     stock_moves = odoo.search_read(
@@ -272,8 +294,9 @@ def extract_from_odoo(odoo: OdooExtractor) -> dict[str, list[tuple[Any, ...]]]:
     for idx, mv in enumerate(stock_moves, start=1):
         pk = pick_map[mv["picking_id"][0]]
         origin_str = str(pk.get("origin") or "")
-        kv = parse_kv_notes(origin_str)
-        damaged_qty = int(kv.get("damaged", "0")) if kv.get("damaged", "0").isdigit() else 0
+        note_text = re.sub(r"<[^>]+>", "", str(pk.get("note") or "")).strip()
+        m_dmg = re.search(r"(\d+)\s+units?\s+damaged", note_text, re.IGNORECASE)
+        damaged_qty = int(m_dmg.group(1)) if m_dmg else 0
 
         dw_po_id = None
         if mv.get("purchase_line_id"):

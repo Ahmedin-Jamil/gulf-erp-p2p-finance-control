@@ -291,7 +291,7 @@ def seed_vendors(rpc: OdooRPC, term_map: dict[int, int]) -> dict[str, int]:
             "vat": vat,
             "property_supplier_payment_term_id": term_map[days],
             "category_id": [[6, 0, [tag_ids[tier]]]],
-            "comment": f"early_discount_pct={disc}|payment_terms_days={days}|vendor_tier={tier}",
+            "comment": f"Vendor Tier: {tier} | Payment Terms: Net {days} | Early Payment Discount: {round(disc * 100)}%",
         }
         found = rpc.call("res.partner", "search", [[["ref", "=", ref]]])
         if found:
@@ -326,6 +326,9 @@ def seed_materials(rpc: OdooRPC, vendor_map: dict[str, int]) -> tuple[dict[str, 
         ("MAT-501", "Managed Industrial Ethernet Switch", "IT & Field Network", "EA", 3100.00, "VND-007"),
     ]
 
+    uom_units = rpc.call("uom.uom", "search", [[["name", "=", "Units"]]])
+    uom_m = rpc.call("uom.uom", "search", [[["name", "=", "m"]]])
+
     product_map: dict[str, int] = {}
     for code, name, group_name, uom_code, cost, pref_v in mat_specs:
         cat_found = rpc.call("product.category", "search", [[["name", "=", group_name]]])
@@ -340,14 +343,29 @@ def seed_materials(rpc: OdooRPC, vendor_map: dict[str, int]) -> tuple[dict[str, 
             "standard_price": cost,
             "list_price": round(cost * 1.25, 2),
             "supplier_taxes_id": [[6, 0, [vat15_id]]],
-            "description_purchase": f"uom={uom_code}|preferred_vendor={pref_v}",
         }
         found = rpc.call("product.product", "search", [[["default_code", "=", code]]])
         if found:
             prod_id = found[0]
             rpc.call("product.product", "write", [[prod_id], vals])
         else:
+            if uom_code == "M" and uom_m:
+                vals["uom_id"] = uom_m[0]
+                vals["uom_po_id"] = uom_m[0]
+            elif uom_units:
+                vals["uom_id"] = uom_units[0]
+                vals["uom_po_id"] = uom_units[0]
             prod_id = rpc.call("product.product", "create", [vals])
+
+        # Register preferred vendor natively in product.supplierinfo (Vendor Pricelist)
+        prod_info = rpc.call("product.product", "read", [[prod_id]], {"fields": ["product_tmpl_id", "seller_ids"]})[0]
+        if not prod_info.get("seller_ids") and pref_v in vendor_map:
+            rpc.call("product.supplierinfo", "create", [{
+                "partner_id": vendor_map[pref_v],
+                "product_tmpl_id": prod_info["product_tmpl_id"][0],
+                "price": cost,
+                "delay": 7,
+            }])
         product_map[code] = prod_id
 
     print("Seeded 8 Storable Materials with 3-Way Match ('On received quantities') & 15% Saudi VAT.")
@@ -567,14 +585,13 @@ def seed_p2p_transactions(
                     [[wiz_id]],
                     {"context": res.get("context", {})},
                 )
-            admin_rpc.call(
-                "stock.picking",
-                "write",
-                [[pick_id], {
-                    "date_done": f"{sc['receipt_date']} 14:30:00",
-                    "origin": f"{po_info['name']}|damaged={sc['damaged_note_qty']}",
-                }],
-            )
+            pick_vals: dict[str, Any] = {
+                "date_done": f"{sc['receipt_date']} 14:30:00",
+                "origin": po_info["name"],
+            }
+            if sc["damaged_note_qty"] > 0:
+                pick_vals["note"] = f"Quality inspection: {sc['damaged_note_qty']} units damaged on arrival."
+            admin_rpc.call("stock.picking", "write", [[pick_id], pick_vals])
 
         # Create & Post Vendor Bill(s)
         for bill in sc["bills"]:
