@@ -45,6 +45,17 @@ See [`odoo_integration/README.md`](odoo_integration/README.md) for the full hand
 | `P00006` | Arabian Gulf Valves (`Strategic`) | Bill `INV-AGV-2026-655` paid, then **2nd bill** posted with same ref | `Duplicate Invoice` | `13,350.00` |
 | `P00007` | Jeddah Safety & PPE (`Approved`) | `32,000 SAR` (`> 25k` limit) confirmed by Buyer -> held in **`To Approve`** | `Unapproved PO` | `32,000.00` |
 
+### Odoo 17 Community ERP Evidence
+
+**Purchase Orders & Segregation-of-Duties Queue (`P00001`–`P00007`):**
+![Odoo 17 Purchase Orders List](images/07_odoo_purchase_orders.png)
+
+**Approval Gate (`P00007` Held in `To Approve` — `> 25,000 SAR` Limit, 15% Saudi VAT):**
+![Odoo 17 P00007 Approval Gate](images/05_odoo_p00007_approval_gate.png)
+
+**Regional Warehouse Inventory On Hand (`97,070 SR` — Shows `MAT-105` Partial Receipt `14/20` & Unreceived `JED`/`MAT-102`):**
+![Odoo 17 Inventory On Hand](images/06_odoo_inventory_on_hand.png)
+
 ---
 
 ## Dashboard Control Tower Preview
