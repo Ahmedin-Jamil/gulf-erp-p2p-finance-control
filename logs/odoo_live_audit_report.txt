@@ -1,0 +1,60 @@
+=== PHASE 1: ODOO 17 XML-RPC -> POSTGRESQL BRONZE INGESTION ===
+Loaded bronze.raw_vendors             ->    8 live Odoo rows
+Loaded bronze.raw_cost_centers        ->    6 live Odoo rows
+Loaded bronze.raw_materials           ->    8 live Odoo rows
+Loaded bronze.raw_budgets             ->   72 live Odoo rows
+Loaded bronze.raw_purchase_orders     ->    7 live Odoo rows
+Loaded bronze.raw_goods_receipts      ->    5 live Odoo rows
+Loaded bronze.raw_vendor_invoices     ->    8 live Odoo rows
+Loaded bronze.raw_payments            ->    2 live Odoo rows
+
+=== PHASE 2 & 3: SILVER CLEANING & GOLD 3-WAY MATCH MARTS ===
+Committed Bronze -> Silver -> Gold layers in isolated database: gulf_erp_odoo_dw
+
+=== AUTOMATED DATA QUALITY & RECONCILIATION CHECKS (LIVE ODOO 17 DATA) ===
+check_name | issue_count | status
+--------------------------------------------------------------------------------------
+1. PO deduplication exactness (no duplicate po_id in silver) | 0 | PASS
+2. Zero NULL dates after mixed-format parsing | 0 | PASS
+3. Standardized cities only (Dammam/Jubail/Riyadh/Jeddah/Dubai/Shanghai/Hamburg/Pune) | 0 | PASS
+4. Invoice net matches Gold 3-Way Match 1:1 (exact row & SAR reconciliation) | 0 | PASS
+5. Open payable count & SAR reconcile between 3-Way Match and AP Aging | 0 | PASS
+6. Budget totals reconcile 1:1 between Silver and Gold | 0 | PASS
+7. Valid invoiced spend reconciles 1:1 between 3-Way Match and Budget Variance | 0 | PASS
+
+=== 3-WAY MATCH AUDIT BREAKDOWN (ODOO PO vs. WAREHOUSE GRN vs. VENDOR BILL) ===
+match_status | invoice_count | pct_of_invoices | invoiced_net_sar | blocked_risk_sar
+--------------------------------------------------------------------------------------
+Unapproved PO | 1 | 12.50 | 32,000.00 | 32,000.00
+Duplicate Invoice | 1 | 12.50 | 13,350.00 | 13,350.00
+Quantity Variance | 1 | 12.50 | 39,600.00 | 11,880.00
+Missing Goods Receipt | 1 | 12.50 | 10,500.00 | 10,500.00
+Price Overcharge | 1 | 12.50 | 29,200.00 | 3,600.00
+Clean 3-Way Match | 3 | 37.50 | 43,750.00 | 0.00
+
+=== AP AGING WORKING CAPITAL SUMMARY (AS-OF 2026-12-09) ===
+aging_bucket | open_invoices | open_payable_sar | disputed_at_risk_sar
+--------------------------------------------------------------------------------------
+Current | 2 | 55,085.00 | 32,000.00
+1-30 Days | 1 | 33,580.00 | 3,600.00
+31-60 Days | 1 | 45,540.00 | 11,880.00
+61-90+ Days | 1 | 12,075.00 | 10,500.00
+
+=== TOP VENDORS BY FINANCIAL EXCEPTION EXPOSURE ===
+vendor_name | vendor_tier | total_invoices | exception_invoices | exception_rate_pct | total_blocked_risk_sar
+--------------------------------------------------------------------------------------
+Jeddah Safety & PPE Trading | Approved | 1 | 1 | 100.00 | 32,000.00
+Arabian Gulf Valves & Fittings | Strategic | 2 | 1 | 50.00 | 13,350.00
+Sinochem Industrial Imports | Probation | 1 | 1 | 100.00 | 11,880.00
+Eastern Province Hydraulics | Approved | 1 | 1 | 100.00 | 10,500.00
+Desert Horizon Heavy Parts | Probation | 1 | 1 | 100.00 | 3,600.00
+
+=== COST CENTER BUDGET VS. ACTUAL ODOO SPEND ===
+cost_center_name | total_budget_sar | actual_invoiced_net_sar | variance_sar | variance_pct
+--------------------------------------------------------------------------------------
+Maintenance & MRO | 360,000.00 | 68,800.00 | 291,200.00 | -80.89
+HSE & Safety | 180,000.00 | 32,000.00 | 148,000.00 | -82.22
+Plant Operations | 480,000.00 | 27,850.00 | 452,150.00 | -94.20
+IT & Automation | 240,000.00 | 15,900.00 | 224,100.00 | -93.38
+Warehouse & Logistics | 240,000.00 | 10,500.00 | 229,500.00 | -95.63
+Facilities & Fleet | 180,000.00 | 0.00 | 180,000.00 | -100.00
